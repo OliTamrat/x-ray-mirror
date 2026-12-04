@@ -100,5 +100,7 @@ Known limits of the full-body view: body tracking gives 33 points for the whole 
 
 - Anatomy models: **BodyParts3D, (c) The Database Center for Life Science (DBCLS)**, licensed under [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). The meshes in this repository were simplified and rescaled from that dataset and are shared under the same license.
 - [three.js](https://threejs.org/) is MIT licensed. [MediaPipe](https://github.com/google-ai-edge/mediapipe) is Apache 2.0 licensed.
+- Bricolage Grotesque, IBM Plex Sans and IBM Plex Mono are licensed under the SIL Open Font License 1.1.
+- Full credits and license texts: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 This is an illustration for learning and fun. It is not a medical image and shows a generic anatomy model, not the person in front of the camera.
