@@ -1,0 +1,18 @@
+#!/bin/sh
+# Commit policy for this repository: commits are written and signed off by
+# the maintainer only. Rejects co-author trailers, session links and
+# tool-generated footers, and any author or committer other than the maintainer.
+MAINTAINER_EMAIL="120649391+OliTamrat@users.noreply.github.com"
+
+if grep -qiE '^[[:space:]]*co-authored-by:|^[[:space:]]*[a-z-]*-session:|generated (with|by)' "$1"; then
+  echo "commit-msg: remove co-author trailers, session links and generated-by footers." >&2
+  exit 1
+fi
+
+for who in "$(git var GIT_AUTHOR_IDENT)" "$(git var GIT_COMMITTER_IDENT)"; do
+  case "$who" in
+    *"<$MAINTAINER_EMAIL>"*) ;;
+    *) echo "commit-msg: commits must be made as the maintainer (<$MAINTAINER_EMAIL>)." >&2; exit 1 ;;
+  esac
+done
+exit 0

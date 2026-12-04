@@ -1,0 +1,13 @@
+# Local and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+*.swp
+
+# Never commit secrets
+.env
+.env.*
+*.pem
+*.key
