@@ -808,10 +808,13 @@ if ('serviceWorker' in navigator && 'caches' in window && (location.protocol ===
 }
 
 const dbg = window.__xray = { face: false, hands: 0, jaw: 0, frames: 0, fakeHands: null, error: null };
+const NO_3D = 'This browser has 3D graphics (WebGL) turned off. Turn on hardware acceleration in the browser settings, or try another browser.';
+function has3D() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
 
 $('start').addEventListener('click', async () => {
   const btn = $('start'); btn.disabled = true; btn.textContent = 'Starting…';
   try {
+    if (!has3D()) throw new Error(NO_3D);
     setStatus('Asking for the camera…');
     await openCamera();
     setStatus('Loading the 3D engine…');
@@ -933,7 +936,7 @@ stage.addEventListener('pointerdown', e => { dragMoved = false; if (demo) dragX 
 window.addEventListener('pointermove', e => { if (dragX === null) return; const d = e.clientX - dragX; if (Math.abs(d) > 4) dragMoved = true; if (dragMoved) { demoAng += d * 0.01; dragX = e.clientX; } });
 window.addEventListener('pointerup', () => { dragX = null; setTimeout(() => { dragMoved = false; }, 0); });
 (async () => {   // show the model as soon as the 3D library is in; if it cannot load, the page still works and Start camera loads it again
-  try { [THREE] = await firstImport(THREE_URLS, ''); R = buildRenderer(); startDemo(); } catch (e) { dbg.demoErr = String(e && e.message || e); }
+  try { [THREE] = await firstImport(THREE_URLS, ''); R = buildRenderer(); startDemo(); } catch (e) { dbg.demoErr = String(e && e.message || e); if (!has3D()) setStatus('The 3D view could not start.', NO_3D, true); }
 })();
 
 /* ---------- geometry ---------- */
